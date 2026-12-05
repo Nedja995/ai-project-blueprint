@@ -12,13 +12,21 @@ Without GitHub: copy all files, including the hidden `.cursor/` and `.github/` f
 
 ## New project (≈10 minutes)
 
-1. In the first AI chat inside the new repo, send:
+1. In the first AI chat inside the new repo, send one of:
 
-   ```text
-   Fill every <placeholder> in AGENTS.md, docs/architecture.md (AD-01 … AD-04), docs/session_handoff.md, TODO.md and README.md for this project: <stack, versions, shell> — <3 sentences on the architecture and modules>. Keep the structure and rules unchanged.
-   ```
+   - **A preset exists for the stack** (`presets/`):
 
-2. Review the result: AGENTS.md §1–§2 (commands, folders, ADR index) and the four starting ADRs.
+     ```text
+     Fill every <placeholder> in AGENTS.md, docs/architecture.md, docs/session_handoff.md, TODO.md and README.md using presets/<preset>.md, adapted to this project: <3 sentences on the architecture and modules>. Keep the structure and rules unchanged, then delete the presets/ folder.
+     ```
+
+   - **No preset:**
+
+     ```text
+     Fill every <placeholder> in AGENTS.md, docs/architecture.md (AD-01 … AD-04), docs/session_handoff.md, TODO.md and README.md for this project: <stack, versions, shell> — <3 sentences on the architecture and modules>. Keep the structure and rules unchanged, then delete the presets/ folder.
+     ```
+
+2. Review the result: AGENTS.md §1–§2b (commands, folders, platform constraints, ADR index) and the starting ADRs.
 3. Paste `docs/dev_ai.md` §2 into the Claude Project instructions / Gem / custom instructions.
 4. Choose and add a `LICENSE` (not part of the blueprint — the right license differs per project).
 5. Delete this file and make the first commit.
@@ -35,6 +43,15 @@ Without GitHub: copy all files, including the hidden `.cursor/` and `.github/` f
 | `CHANGELOG.md`, `README.md` | History and human setup | No (search on demand) |
 | `CLAUDE.md`, `GEMINI.md` | Auto-load AGENTS + handoff in Claude Code / Gemini CLI (`@` imports) | Automatic |
 | `.cursor/rules/core.mdc`, `.github/copilot-instructions.md` | Same pointer for Cursor / Copilot | Automatic |
+| `presets/*.md` | Stack-specific values for §1–§3, starter ADRs, Pitfalls — used once at setup, then deleted | Setup only |
+
+## Presets
+
+| Preset | Stack | Source project |
+| :--- | :--- | :--- |
+| `presets/js-webextension.md` | JS browser extension — MV3 (Chrome, Edge, Safari) + Firefox MV2, webpack, Jest | vi-safety-extension |
+
+New preset: copy the blocks of an existing one (`→ AGENTS.md §1`, `§2`, `§2b`, `§3`, `§5`, starter ADRs, README prerequisites) and fill them from a project whose docs already work. Improve a preset when a project adds a Pitfall that applies to the whole stack.
 
 ## Daily use
 

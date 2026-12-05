@@ -36,6 +36,12 @@ Respect module isolation. Never add a top-level module without a new ADR.
 - `<adapters>`: `<boundary rule, e.g., wrap every external call in fail-open / retry guards>`
 - `<entry>`: `<boundary rule, e.g., no business logic; decisions live in core>`
 
+### 2b. Platform Constraints *(optional — delete if none)*
+
+Runtime or platform rules that shape every change (e.g., browser manifest versions, mobile OS lifecycles, GUI thread rules, store policies).
+
+- `<constraint — consequence for the code>`
+
 **ADR index** (titles only — status and details live in `docs/architecture.md`):
 
 | ADR | Title | Covers |
