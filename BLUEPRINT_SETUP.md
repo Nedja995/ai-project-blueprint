@@ -32,7 +32,7 @@ You need: **Python 3.10+** and **git**, and an AI assistant that can read your p
 
    It lists every `<placeholder>` still left. Fix or ask the AI until it says `0 placeholder(s) left`.
 4. **Read two things yourself:** `AGENTS.md` §1–§2b (commands, folders, platform rules) and the decisions in `docs/architecture.md`. Change anything that is not how you want to work.
-5. **Finish:** add a `LICENSE` of your choice, paste `docs/dev_ai.md` §2 into your AI's project or custom instructions, and make the first commit.
+5. **Finish:** add a `LICENSE` of your choice, make the first commit, and set up your AI: Claude Project → fill and follow `docs/dev_ai.md` §2b; other tools (Gem, ChatGPT custom instructions) → paste `docs/dev_ai.md` §2.
 
 ---
 

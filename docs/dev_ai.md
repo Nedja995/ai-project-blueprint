@@ -34,6 +34,36 @@ Role: Principal Software Engineer.
 
 ---
 
+## 2b. Claude Project Setup (claude.ai / Claude desktop)
+
+One Claude Project per repository. Fill the `<…>` values once; keep this section in sync if they change.
+
+- **Name:** `<Project Name>`
+- **Description:** `<1 line: what the app is, stack>` — repo `<absolute path on disk>`
+- **Instructions** (Project → Instructions), paste:
+
+```text
+# Project
+- Repository root on disk: <absolute path>
+- GitHub: <url or "not created yet">
+- Environment: <Windows cmd.exe / bash>, VS Code. Give single-line commands.
+
+# Rules
+- Before any code: read AGENTS.md and docs/session_handoff.md from the repository on disk. The repository is the source of truth; uploaded copies may be stale.
+- Follow AGENTS.md exactly: module boundaries, quality gates, doc sync rule (§4), scope (handoff §3 only).
+- Docs Describe Code: never claim behaviour exists or is verified without reading the code and running the verification commands.
+- Items marked [DECISION]: give options with trade-offs and a recommendation, then wait for approval.
+- Minimal, strictly scoped changes; no speculative helpers; name exact file paths.
+- The user commits and pushes; never commit unless asked.
+```
+
+- **Folder access:** Claude desktop → add the repository folder to the chat (`+` → Add folder), so the assistant reads and edits the real files.
+- **Project knowledge:** upload nothing — the assistant reads the docs from disk. Only without folder access: upload `AGENTS.md` and `docs/session_handoff.md`, and re-upload them after every sub-version (§3 Case 1, step 4).
+- **Memory:** each Claude Project keeps its own memory; the docs, not the memory, are the record.
+- **First chat:** the prompt in §3 Case 1, step 5.
+
+---
+
 ## 3. Protocol A — Starting a New Chat
 
 ### Case 1: clean boundary (end of a sub-version)
