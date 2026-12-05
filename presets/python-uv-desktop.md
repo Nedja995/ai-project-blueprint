@@ -7,7 +7,7 @@
 
 ## → `AGENTS.md` §1 Project Identity & Stack
 
-- **Stack:** Python `<3.12>` (`requires-python = "><3.12>,<<3.13>"`), `uv` + `pyproject.toml` + committed `uv.lock`, Pydantic v2, Tkinter/ttk, pytest + pytest-mock, mypy `--strict`, autopep8 (PEP 8), PyInstaller.
+- **Stack:** Python `<3.12>` (`requires-python = ">=<3.12>,<<3.13>"`), `uv` + `pyproject.toml` + committed `uv.lock`, Pydantic v2, Tkinter/ttk, pytest + pytest-mock, mypy `--strict`, autopep8 (PEP 8), PyInstaller.
 - **Shell:** `<Windows cmd.exe | bash>` — single-line commands.
 - **Verification commands:**
   - Setup: `uv sync --group dev` (all extras: `uv sync --group dev --extra <extra> …`)
