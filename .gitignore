@@ -1,0 +1,11 @@
+# Blueprint repository only — not copied into new projects (each project gets a stack-specific .gitignore).
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

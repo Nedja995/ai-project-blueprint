@@ -20,16 +20,25 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
 _BLUEPRINT_ROOT = Path(__file__).resolve().parent.parent
 _PRESETS_DIR = _BLUEPRINT_ROOT / "presets"
-# Blueprint-only files and folders that never go into a new project.
-_EXCLUDED_NAMES = {".git", "tools", "presets", "BLUEPRINT_SETUP.md", "LICENSE", "__pycache__"}
+# Blueprint-only files and folders, plus tool/editor caches, that never go into a new project.
+_EXCLUDED_NAMES = {
+    ".git", ".gitignore", "tools", "presets", "BLUEPRINT_SETUP.md", "LICENSE",
+    "__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache", ".venv", ".vscode", ".idea", "node_modules",
+}
 _TEXT_SUFFIXES = {".md", ".mdc"}
 _PLACEHOLDER_PATTERN = re.compile(r"<(?!!--)[^<>\n`|]{2,80}>")
 _SHELL_PLACEHOLDERS = ("<e.g., Windows cmd.exe | Linux bash>", "<Windows cmd.exe | bash>")
+# Parts of format descriptions in the rules (bug-test names, Pitfall lines, ADR Status) — not left-over work.
+_FORMAT_PLACEHOLDERS = {
+    "<ExpectedException>", "<cause>", "<short desc>", "<desc>",
+    "<imperative rule>", "<root cause>", "<what is missing>", "<missing part>",
+}
 
 
 @dataclass(frozen=True)
@@ -46,14 +55,21 @@ class ProjectAnswers:
     about_text: str
 
 
+def _to_ascii(display_name: str) -> str:
+    """'Čoveče, đak' -> 'covece, djak' (drops accents; đ/ß/æ/ø/ł have no decomposition)."""
+    special_letters = str.maketrans({"đ": "dj", "Đ": "Dj", "ß": "ss", "æ": "ae", "ø": "o", "ł": "l", "Ł": "L"})
+    decomposed = unicodedata.normalize("NFKD", display_name.translate(special_letters))
+    return "".join(char for char in decomposed if not unicodedata.combining(char))
+
+
 def _to_folder_name(display_name: str) -> str:
-    """'Recipe Box 2' -> 'recipe-box-2'."""
-    return re.sub(r"[^a-z0-9]+", "-", display_name.lower()).strip("-")
+    """'Čoveče, ne ljuti se' -> 'covece-ne-ljuti-se'."""
+    return re.sub(r"[^a-z0-9]+", "-", _to_ascii(display_name).lower()).strip("-")
 
 
 def _to_package_name(display_name: str) -> str:
-    """'Recipe Box 2' -> 'recipe_box_2' (valid Python package name)."""
-    package_name = re.sub(r"[^a-z0-9]+", "_", display_name.lower()).strip("_")
+    """'Čoveče, ne ljuti se' -> 'covece_ne_ljuti_se' (valid Python package name)."""
+    package_name = re.sub(r"[^a-z0-9]+", "_", _to_ascii(display_name).lower()).strip("_")
     return package_name if package_name[:1].isalpha() else f"app_{package_name}"
 
 
@@ -181,7 +197,8 @@ def _find_placeholders(project_dir: Path) -> list[tuple[Path, int, str]]:
         lines = file_path.read_text(encoding="utf-8").splitlines()
         for line_number, line in enumerate(lines, start=1):
             for match in _PLACEHOLDER_PATTERN.finditer(line):
-                found.append((file_path.relative_to(project_dir), line_number, match.group(0)))
+                if match.group(0) not in _FORMAT_PLACEHOLDERS:
+                    found.append((file_path.relative_to(project_dir), line_number, match.group(0)))
     return found
 
 
