@@ -50,6 +50,7 @@ Without GitHub: copy all files, including the hidden `.cursor/` and `.github/` f
 | Preset | Stack | Source project |
 | :--- | :--- | :--- |
 | `presets/js-webextension.md` | JS browser extension — MV3 (Chrome, Edge, Safari) + Firefox MV2, webpack, Jest | vi-safety-extension |
+| `presets/python-uv-desktop.md` | Python desktop app — uv, Pydantic v2, Tkinter/ttk MVVM, pytest, mypy strict, PyInstaller | DSClinic |
 
 New preset: copy the blocks of an existing one (`→ AGENTS.md §1`, `§2`, `§2b`, `§3`, `§5`, starter ADRs, README prerequisites) and fill them from a project whose docs already work. Improve a preset when a project adds a Pitfall that applies to the whole stack.
 
